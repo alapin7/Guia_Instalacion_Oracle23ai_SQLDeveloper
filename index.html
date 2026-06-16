@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Instalación Oracle 23ai + SQL Developer · COM32 · IUB</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:    #121023;
+  --dark2:   #1A1535;
+  --yellow:  #FFDF2D;
+  --blue:    #00ADE7;
+  --green:   #3B9C6D;
+  --orange:  #E39037;
+  --red:     #E05252;
+  --white:   #FFFFFF;
+  --off:     #F3F5FA;
+  --lgray:   #E2E8F0;
+  --dgray:   #2D3A4A;
+  --mgray:   #64748B;
+  --code:    #0D1117;
+  --bgblue:  #EEF6FF;
+  --bggreen: #EBF8F2;
+  --bgyellow:#FFFBE6;
+  --bgorange:#FFF4E6;
+  --bgred:   #FEF0F0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--off);color:var(--dgray);line-height:1.6;}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+.hdr{background:var(--dark);position:sticky;top:0;z-index:300;box-shadow:0 2px 24px rgba(18,16,35,.5);}
+.hdr-inner{max-width:960px;margin:0 auto;padding:.6rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{display:flex;align-items:center;gap:9px;}
+.logo-sym{display:flex;flex-direction:column;}
+.logo-top{display:flex;align-items:center;gap:3px;}
+.l-dot{width:10px;height:10px;border-radius:50%;background:var(--yellow);}
+.l-dash{width:14px;height:3px;background:var(--yellow);border-radius:1px;}
+.l-b{font-size:28px;font-weight:800;color:var(--yellow);line-height:1;font-family:'Inter',sans-serif;}
+.logo-words{font-size:7px;font-weight:700;color:var(--white);letter-spacing:.09em;line-height:1.5;text-transform:uppercase;}
+.hdr-right{text-align:right;}
+.hdr-mod{font-size:11px;font-weight:700;color:var(--yellow);letter-spacing:.04em;}
+.hdr-sub{font-size:10px;color:rgba(255,255,255,.4);}
+.prog{height:3px;background:rgba(255,255,255,.07);}
+.prog-fill{height:3px;background:linear-gradient(90deg,var(--yellow),var(--blue),var(--green));width:0;transition:width .2s;}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero{background:var(--dark);padding:3.5rem 1.5rem 5rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 55% 50% at 8% 85%,rgba(0,173,231,.15) 0%,transparent 55%),
+             radial-gradient(ellipse 45% 55% at 92% 8%,rgba(255,223,45,.1) 0%,transparent 55%),
+             radial-gradient(ellipse 35% 40% at 50% 110%,rgba(59,156,109,.09) 0%,transparent 55%);}
+.hero-inner{max-width:960px;margin:0 auto;position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.hero-text{flex:1;min-width:280px;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,223,45,.12);border:1px solid rgba(255,223,45,.25);padding:4px 13px;border-radius:20px;margin-bottom:1.25rem;font-size:10.5px;font-weight:700;color:var(--yellow);letter-spacing:.07em;text-transform:uppercase;}
+.hero h1{font-size:clamp(26px,4.5vw,42px);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:.75rem;}
+.hero h1 em{color:var(--yellow);font-style:normal;}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.55);margin-bottom:1.75rem;max-width:500px;line-height:1.7;}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{font-size:12px;font-weight:600;padding:5px 13px;border-radius:20px;}
+.cy{background:rgba(255,223,45,.15);color:var(--yellow);border:1px solid rgba(255,223,45,.3);}
+.cb{background:rgba(0,173,231,.15);color:var(--blue);border:1px solid rgba(0,173,231,.3);}
+.cg{background:rgba(59,156,109,.15);color:#5BC89A;border:1px solid rgba(59,156,109,.3);}
+.co{background:rgba(227,144,55,.15);color:var(--orange);border:1px solid rgba(227,144,55,.3);}
+
+/* Hero tracker */
+.hero-tracker{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.25rem 1.5rem;flex-shrink:0;min-width:220px;}
+.tracker-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.85rem;}
+.tracker-items{display:flex;flex-direction:column;gap:8px;}
+.tr-item{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.6);}
+.tr-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.tr-dark{background:rgba(255,223,45,.2);color:var(--yellow);}
+.tr-blue{background:rgba(0,173,231,.2);color:var(--blue);}
+.tr-green{background:rgba(59,156,109,.2);color:#5BC89A;}
+.tr-orange{background:rgba(227,144,55,.2);color:var(--orange);}
+
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.wrap{max-width:960px;margin:0 auto;padding:0 1.5rem 5rem;}
+
+/* ── PHASE HEADER ────────────────────────────────────────── */
+.phase-hdr{display:flex;align-items:center;gap:14px;margin:2.5rem 0 1rem;}
+.phase-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ph-dark{background:var(--dark);}
+.ph-blue{background:var(--blue);}
+.ph-green{background:var(--green);}
+.ph-orange{background:var(--orange);}
+.phase-label{font-size:10px;font-weight:700;color:var(--mgray);text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px;}
+.phase-title{font-size:18px;font-weight:700;color:var(--dark);}
+
+/* ── STEP CARD ───────────────────────────────────────────── */
+.step{background:var(--white);border:1px solid var(--lgray);border-radius:14px;overflow:hidden;margin-bottom:1rem;}
+.step-hdr{display:flex;align-items:flex-start;gap:14px;padding:.9rem 1.25rem .8rem;border-bottom:1px solid var(--lgray);background:#FAFBFF;}
+.step-num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.sn-dark{background:var(--dark);color:var(--yellow);}
+.sn-blue{background:var(--blue);color:var(--white);}
+.sn-green{background:var(--green);color:var(--white);}
+.sn-orange{background:var(--orange);color:var(--white);}
+.step-info{flex:1;}
+.step-title{font-size:15px;font-weight:700;color:var(--dark);}
+.step-sub{font-size:12px;color:var(--mgray);margin-top:2px;}
+.step-time{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;background:#EEEDF5;color:var(--dark);white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.step-body{padding:1.1rem 1.25rem 1.25rem;}
+.step-desc{font-size:13.5px;color:var(--dgray);line-height:1.65;margin-bottom:.85rem;}
+
+/* ── SUBSTEPS ────────────────────────────────────────────── */
+.subs{display:flex;flex-direction:column;gap:7px;margin:.75rem 0;}
+.sub{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:var(--off);border-radius:9px;border:1px solid var(--lgray);}
+.sub-l{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.sl-d{background:var(--dark);color:var(--yellow);}
+.sl-b{background:var(--blue);color:var(--white);}
+.sl-g{background:var(--green);color:var(--white);}
+.sl-o{background:var(--orange);color:var(--white);}
+.sl-r{background:var(--red);color:var(--white);}
+.sub-t{font-size:13.5px;color:var(--dgray);line-height:1.55;flex:1;}
+.sub-t strong{color:var(--dark);font-weight:600;}
+.sub-t code{font-family:'IBM Plex Mono',monospace;font-size:12px;background:#EEF1F6;padding:1px 6px;border-radius:4px;color:var(--dark);}
+.sub-t a{color:var(--blue);font-weight:600;text-decoration:none;}
+.sub-t a:hover{text-decoration:underline;}
+
+/* ── ALERT BOXES ─────────────────────────────────────────── */
+.alert{display:flex;gap:10px;padding:.8rem 1.1rem;border-radius:10px;margin:.75rem 0;font-size:13px;line-height:1.6;}
+.alert-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.al-y{background:var(--bgyellow);border:1px solid #E8D800;color:#4A3A00;}
+.al-b{background:var(--bgblue);border:1px solid rgba(0,173,231,.4);color:#003A6A;}
+.al-g{background:var(--bggreen);border:1px solid rgba(59,156,109,.4);color:#0D3A22;}
+.al-r{background:var(--bgred);border:1px solid rgba(220,50,50,.3);color:#6A0A0A;}
+
+/* ── CONNECTION TABLE ────────────────────────────────────── */
+.conn-table{width:100%;border-collapse:collapse;font-size:13px;margin:.75rem 0;border-radius:10px;overflow:hidden;}
+.conn-table th{background:var(--dark);color:var(--white);padding:9px 14px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.04em;}
+.conn-table td{padding:9px 14px;border-bottom:1px solid var(--lgray);}
+.conn-table tr:last-child td{border-bottom:none;}
+.conn-table tr:nth-child(even) td{background:#F8FAFF;}
+.conn-table td:first-child{font-weight:600;color:var(--dark);}
+.conn-table td:last-child{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--blue);}
+
+/* ── SCREEN MOCKUP ───────────────────────────────────────── */
+.screen{background:#1C1C2E;border-radius:12px;border:1px solid rgba(255,255,255,.1);overflow:hidden;margin:.85rem 0;}
+.screen-bar{background:#0D0D1A;padding:7px 13px;display:flex;align-items:center;gap:7px;}
+.d-r{width:9px;height:9px;border-radius:50%;background:#FF5F56;}
+.d-y{width:9px;height:9px;border-radius:50%;background:#FFBD2E;}
+.d-g{width:9px;height:9px;border-radius:50%;background:#27C93F;}
+.mock-url{flex:1;background:rgba(255,255,255,.06);border-radius:5px;padding:3px 10px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(255,255,255,.4);}
+.screen-body{padding:1.1rem 1.25rem;}
+.screen-body p{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:8px;line-height:1.6;}
+.mock-form{display:flex;flex-direction:column;gap:8px;}
+.mock-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mock-field{display:flex;flex-direction:column;gap:3px;}
+.mock-label{font-size:10px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.04em;text-transform:uppercase;}
+.mock-input{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:7px 10px;font-size:12px;color:rgba(255,255,255,.85);font-family:'IBM Plex Mono',monospace;}
+.mock-input.highlight{border-color:rgba(255,223,45,.5);background:rgba(255,223,45,.08);}
+.mock-btn-y{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;font-size:12px;padding:8px 20px;border-radius:7px;margin-top:6px;cursor:pointer;}
+.mock-btn-g{display:inline-block;background:var(--green);color:var(--white);font-weight:700;font-size:12px;padding:8px 20px;border-radius:7px;margin-top:6px;}
+.mock-btn-b{display:inline-block;background:var(--blue);color:var(--white);font-weight:700;font-size:12px;padding:8px 20px;border-radius:7px;margin-top:6px;}
+.success-banner{background:rgba(59,156,109,.15);border:1px solid rgba(59,156,109,.4);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;color:#5BC89A;margin-top:8px;display:flex;align-items:center;gap:8px;}
+
+/* ── CODE BLOCK ──────────────────────────────────────────── */
+.code-wrap{background:var(--code);border-radius:12px;overflow:hidden;margin:.85rem 0;border:1px solid rgba(255,255,255,.06);}
+.code-wrap.by{border-color:rgba(255,223,45,.25);}
+.code-wrap.bb{border-color:rgba(0,173,231,.25);}
+.code-wrap.bg{border-color:rgba(59,156,109,.25);}
+.code-wrap.bo{border-color:rgba(227,144,55,.25);}
+.code-top{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.025);}
+.code-lang{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:rgba(255,255,255,.35);letter-spacing:.05em;}
+.copy-btn{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:3px 10px;border-radius:5px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(255,255,255,.45);cursor:pointer;transition:all .15s;}
+.copy-btn:hover{background:rgba(255,255,255,.1);color:var(--white);}
+.code-body{padding:1rem 1.25rem;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.9;overflow-x:auto;white-space:pre;color:var(--white);}
+.kw{color:#79C0FF;font-weight:600;}
+.str{color:#A5D6A7;}
+.num{color:#FFB86C;}
+.cmt{color:#6A737D;font-style:italic;}
+.fn{color:#E5C07B;}
+.tp{color:#C678DD;}
+
+/* ── ERROR BOX ───────────────────────────────────────────── */
+.err-box{background:#1A0A0A;border:1px solid rgba(220,50,50,.3);border-left:3px solid var(--red);border-radius:10px;padding:.85rem 1.1rem;margin:.75rem 0;}
+.err-title{font-size:12px;font-weight:700;color:var(--red);font-family:'IBM Plex Mono',monospace;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.err-msg{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:rgba(255,150,150,.8);line-height:1.6;margin-bottom:8px;}
+.err-fix{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;}
+.err-fix strong{color:#A5D6A7;}
+
+/* ── OUTPUT BOX ──────────────────────────────────────────── */
+.output{background:#081208;border:1px solid rgba(59,156,109,.3);border-radius:10px;overflow:hidden;margin:.75rem 0;}
+.output-top{padding:7px 14px;background:rgba(59,156,109,.1);border-bottom:1px solid rgba(59,156,109,.2);}
+.output-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--green);letter-spacing:.08em;}
+.output-body{padding:.85rem 1.1rem;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#A5D6A7;line-height:1.75;}
+.output-dim{color:rgba(165,214,167,.4);}
+
+/* ── COMPARE TABLE ───────────────────────────────────────── */
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;margin:.75rem 0;}
+.cmp-table th{background:var(--dark);color:var(--white);padding:9px 14px;font-size:11px;font-weight:700;letter-spacing:.04em;text-align:left;}
+.cmp-table th:first-child{border-radius:8px 0 0 0;}
+.cmp-table th:last-child{border-radius:0 8px 0 0;}
+.cmp-table td{padding:9px 14px;border-bottom:1px solid var(--lgray);vertical-align:top;line-height:1.5;}
+.cmp-table tr:last-child td{border-bottom:none;}
+.cmp-table tr:nth-child(even) td{background:#F8FAFF;}
+.ok{color:var(--green);font-weight:600;}
+.warn{color:var(--orange);}
+
+/* ── COMPLETION ──────────────────────────────────────────── */
+.done{background:var(--dark);border-radius:16px;padding:2rem;text-align:center;margin-top:2.5rem;position:relative;overflow:hidden;}
+.done::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,223,45,.09) 0%,transparent 60%);pointer-events:none;}
+.done h2{font-size:22px;font-weight:800;color:var(--white);margin-bottom:.5rem;}
+.done h2 span{color:var(--yellow);}
+.done p{font-size:13.5px;color:rgba(255,255,255,.55);margin-bottom:1.5rem;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.65;}
+.done-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.dc{font-size:12px;font-weight:500;padding:7px 14px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);}
+.dc.hl{background:rgba(255,223,45,.15);border-color:rgba(255,223,45,.3);color:var(--yellow);}
+
+/* ── STICKY ──────────────────────────────────────────────── */
+.counter{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--dark);border:2px solid var(--yellow);border-radius:30px;padding:7px 15px;font-size:11px;font-weight:700;color:var(--yellow);font-family:'IBM Plex Mono',monospace;box-shadow:0 4px 20px rgba(18,16,35,.4);z-index:100;display:none;}
+
+@media(max-width:640px){
+  .hero-inner{flex-direction:column;}
+  .hero-tracker{width:100%;}
+  .mock-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="logo">
+      <div class="logo-sym">
+        <div class="logo-top"><div class="l-dot"></div><div class="l-dash"></div></div>
+        <div class="l-b">B</div>
+      </div>
+      <div class="logo-words">Institución<br>Universitaria<br>de Barranquilla</div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-mod">COM32 · Programación en Bases de Datos</div>
+      <div class="hdr-sub">Guía de instalación y configuración del entorno local</div>
+    </div>
+  </div>
+  <div class="prog"><div class="prog-fill" id="pbar"></div></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">Guía oficial del módulo · COM32</div>
+      <h1>Oracle Database 23ai Free<br>+ <em>SQL Developer</em></h1>
+      <p class="hero-sub">Instala tu entorno Oracle completo en Windows, completamente gratis. Base de datos local, persistente y sin depender de internet para todas las clases del módulo.</p>
+      <div class="hero-chips">
+        <div class="chip cy">Windows 10 / 11</div>
+        <div class="chip cb">Oracle 23ai Free</div>
+        <div class="chip cg">SQL Developer</div>
+        <div class="chip co">100% gratuito</div>
+      </div>
+    </div>
+    <div class="hero-tracker">
+      <div class="tracker-title">Lo que haremos hoy</div>
+      <div class="tracker-items">
+        <div class="tr-item"><div class="tr-num tr-dark">1</div>Descargar Oracle 23ai Free</div>
+        <div class="tr-item"><div class="tr-num tr-dark">2</div>Instalar la base de datos</div>
+        <div class="tr-item"><div class="tr-num tr-blue">3</div>Descargar SQL Developer</div>
+        <div class="tr-item"><div class="tr-num tr-blue">4</div>Crear la conexión</div>
+        <div class="tr-item"><div class="tr-num tr-green">5</div>Crear usuario COM32</div>
+        <div class="tr-item"><div class="tr-num tr-green">6</div>Verificar con PL/SQL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- REQUISITOS -->
+  <div class="alert al-b" style="margin-top:1.5rem">
+    <div class="alert-icon">💻</div>
+    <div><strong>Requisitos mínimos del equipo:</strong> Windows 10 u 11 de 64 bits · 4 GB de RAM (se recomiendan 8 GB) · 10 GB de espacio libre en disco · Conexión a internet solo para la descarga inicial.</div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       FASE 1 — ORACLE DATABASE
+  ═════════════════════════════════════════════════════════ -->
+  <div class="phase-hdr">
+    <div class="phase-icon ph-dark">🗄</div>
+    <div>
+      <div class="phase-label">Fase 1 de 3</div>
+      <div class="phase-title">Instalar Oracle Database 23ai Free</div>
+    </div>
+  </div>
+
+  <!-- PASO 1 -->
+  <div class="step" id="s1">
+    <div class="step-hdr">
+      <div class="step-num sn-dark">1</div>
+      <div class="step-info">
+        <div class="step-title">Preparar la carpeta de instalación</div>
+        <div class="step-sub">Hacerlo antes de descargar evita errores de ruta</div>
+      </div>
+      <div class="step-time">2 min</div>
+    </div>
+    <div class="step-body">
+      <p class="step-desc">Oracle 23ai en Windows requiere una carpeta de destino sin espacios ni caracteres especiales creada <strong>antes</strong> de ejecutar el instalador. Esto evita el error de "caracteres no válidos en la ruta".</p>
+      <div class="subs">
+        <div class="sub"><div class="sub-l sl-d">1</div><div class="sub-t">Abre el <strong>Explorador de archivos</strong> y ve al disco <code>C:\</code></div></div>
+        <div class="sub"><div class="sub-l sl-d">2</div><div class="sub-t">Crea una nueva carpeta llamada exactamente: <code>oracle</code> — sin espacios, sin mayúsculas, sin tildes. La ruta completa debe quedar <code>C:\oracle</code></div></div>
+        <div class="sub"><div class="sub-l sl-d">3</div><div class="sub-t">Haz clic derecho sobre la carpeta <code>C:\oracle</code> → <strong>Propiedades</strong> → pestaña <strong>Seguridad</strong> → <strong>Editar</strong> → selecciona <strong>"Usuarios autenticados"</strong> → desmarca el permiso de <strong>Escritura</strong> → clic en <strong>Aceptar</strong>.</div></div>
+      </div>
+      <div class="alert al-y">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>Importante:</strong> si tu nombre de usuario de Windows tiene espacios o tildes (como <em>Alvenis Alvarez</em>), NO uses rutas que pasen por <code>C:\Users\TuNombre</code>. Usa siempre la ruta <code>C:\oracle\23ai</code> directamente en el disco raíz.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="step" id="s2">
+    <div class="step-hdr">
+      <div class="step-num sn-dark">2</div>
+      <div class="step-info">
+        <div class="step-title">Descargar Oracle Database 23ai Free</div>
+        <div class="step-sub">Desde el sitio oficial de Oracle — requiere cuenta gratuita</div>
+      </div>
+      <div class="step-time">10 min</div>
+    </div>
+    <div class="step-body">
+      <div class="subs">
+        <div class="sub"><div class="sub-l sl-d">1</div><div class="sub-t">Ve a: <a href="https://www.oracle.com/database/technologies/oracle-database-software-downloads.html#db_free" target="_blank">oracle.com/database/technologies/oracle-database-software-downloads.html#db_free</a></div></div>
+        <div class="sub"><div class="sub-l sl-d">2</div><div class="sub-t">Busca la sección <strong>"Oracle Database Free"</strong> y haz clic en el enlace de descarga para <strong>Windows x64</strong>.</div></div>
+        <div class="sub"><div class="sub-l sl-d">3</div><div class="sub-t">Oracle te pedirá iniciar sesión. Si no tienes cuenta, haz clic en <strong>"Create Account"</strong> — es gratuita y solo pide nombre y correo.</div></div>
+        <div class="sub"><div class="sub-l sl-d">4</div><div class="sub-t">Descarga el archivo <code>.zip</code> (aproximadamente 1 GB). Guárdalo en tu carpeta de Descargas.</div></div>
+        <div class="sub"><div class="sub-l sl-d">5</div><div class="sub-t">Una vez descargado, <strong>descomprime</strong> el archivo ZIP. Dentro encontrarás el instalador <code>setup.exe</code>.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="step" id="s3">
+    <div class="step-hdr">
+      <div class="step-num sn-dark">3</div>
+      <div class="step-info">
+        <div class="step-title">Ejecutar el instalador de Oracle</div>
+        <div class="step-sub">Siempre como Administrador — errores frecuentes y soluciones</div>
+      </div>
+      <div class="step-time">15 min</div>
+    </div>
+    <div class="step-body">
+      <div class="subs">
+        <div class="sub"><div class="sub-l sl-d">1</div><div class="sub-t">Haz <strong>clic derecho</strong> sobre el archivo instalador → <strong>"Ejecutar como administrador"</strong>. No hagas doble clic normal — sin permisos de administrador el instalador falla.</div></div>
+        <div class="sub"><div class="sub-l sl-d">2</div><div class="sub-t">Acepta el control de cuentas de usuario (UAC) cuando Windows te lo pida.</div></div>
+        <div class="sub"><div class="sub-l sl-d">3</div><div class="sub-t">Cuando el instalador te pida la <strong>carpeta de destino</strong>, borra lo que aparece por defecto y escribe: <code>C:\oracle\23ai</code></div></div>
+        <div class="sub"><div class="sub-l sl-d">4</div><div class="sub-t">Define las <strong>contraseñas</strong> para los usuarios del sistema (<code>sys</code>, <code>system</code> y <code>pdbadmin</code>). Usa la misma contraseña para los tres — algo que puedas recordar. <strong>Anótala, no la olvides.</strong></div></div>
+        <div class="sub"><div class="sub-l sl-d">5</div><div class="sub-t">Verifica que las rutas mostradas sean correctas y haz clic en <strong>"Install"</strong>. La instalación tarda entre 5 y 15 minutos dependiendo del equipo.</div></div>
+      </div>
+
+      <!-- Error 1 -->
+      <div class="err-box">
+        <div class="err-title">⛔ Error frecuente 1</div>
+        <div class="err-msg">Compruebe que no se han definido las variables de entorno: ORACLE_HOME y TNS_ADMIN</div>
+        <div class="err-fix"><strong>Solución:</strong> abre el símbolo del sistema como administrador y ejecuta <code>set | findstr ORACLE</code>. Si no devuelve nada, el equipo está limpio. Verifica también en <strong>Variables de entorno del sistema</strong> (Windows + R → sysdm.cpl → Opciones avanzadas → Variables de entorno) y elimina cualquier variable ORACLE_HOME o TNS_ADMIN que encuentres. Reinicia el equipo y vuelve a ejecutar el instalador.</div>
+      </div>
+
+      <!-- Error 2 -->
+      <div class="err-box">
+        <div class="err-title">⛔ Error frecuente 2</div>
+        <div class="err-msg">La carpeta de destino tiene caracteres no válidos</div>
+        <div class="err-fix"><strong>Solución:</strong> cambia manualmente la ruta de destino a <code>C:\oracle\23ai</code> — sin espacios, sin tildes, sin caracteres especiales. El instalador no acepta rutas que pasen por carpetas de usuario con nombres que contengan espacios o tildes.</div>
+      </div>
+
+      <div class="alert al-g" style="margin-top:.85rem">
+        <div class="alert-icon">✅</div>
+        <div>Al terminar la instalación verás un mensaje de <strong>"Succeeded"</strong> en verde. Eso confirma que Oracle Database está instalado y el servicio está corriendo en tu equipo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       FASE 2 — SQL DEVELOPER
+  ═════════════════════════════════════════════════════════ -->
+  <div class="phase-hdr">
+    <div class="phase-icon ph-blue">🖥</div>
+    <div>
+      <div class="phase-label">Fase 2 de 3</div>
+      <div class="phase-title">Instalar Oracle SQL Developer</div>
+    </div>
+  </div>
+
+  <!-- PASO 4 -->
+  <div class="step" id="s4">
+    <div class="step-hdr">
+      <div class="step-num sn-blue">4</div>
+      <div class="step-info">
+        <div class="step-title">Descargar SQL Developer</div>
+        <div class="step-sub">No tiene instalador — solo descomprimir y ejecutar</div>
+      </div>
+      <div class="step-time">5 min</div>
+    </div>
+    <div class="step-body">
+      <div class="subs">
+        <div class="sub"><div class="sub-l sl-b">1</div><div class="sub-t">Ve a: <a href="https://www.oracle.com/database/sqldeveloper/technologies/download/" target="_blank">oracle.com/database/sqldeveloper/technologies/download/</a></div></div>
+        <div class="sub"><div class="sub-l sl-b">2</div><div class="sub-t">Descarga la versión <strong>"Windows 64-bit with JDK 17 included"</strong>. Esta versión trae Java incluido — no necesitas instalarlo por separado.</div></div>
+        <div class="sub"><div class="sub-l sl-b">3</div><div class="sub-t">Acepta los términos de licencia e inicia la descarga (aproximadamente 500 MB).</div></div>
+        <div class="sub"><div class="sub-l sl-b">4</div><div class="sub-t"><strong>Descomprime</strong> el archivo ZIP descargado en una ruta sin espacios, por ejemplo <code>C:\sqldeveloper</code>.</div></div>
+        <div class="sub"><div class="sub-l sl-b">5</div><div class="sub-t">Entra a la carpeta descomprimida y ejecuta <strong><code>sqldeveloper.exe</code></strong>. La primera vez puede tardar hasta 1 minuto en cargar.</div></div>
+      </div>
+      <div class="alert al-b">
+        <div class="alert-icon">💡</div>
+        <div>SQL Developer <strong>no tiene instalador</strong> — no aparece en "Agregar o quitar programas". Para crear un acceso directo en el escritorio, haz clic derecho sobre <code>sqldeveloper.exe</code> → <strong>Enviar a → Escritorio (crear acceso directo)</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       FASE 3 — CONEXIÓN Y CONFIGURACIÓN
+  ═════════════════════════════════════════════════════════ -->
+  <div class="phase-hdr">
+    <div class="phase-icon ph-green">🔗</div>
+    <div>
+      <div class="phase-label">Fase 3 de 3</div>
+      <div class="phase-title">Conectar SQL Developer a Oracle y configurar el entorno COM32</div>
+    </div>
+  </div>
+
+  <!-- PASO 5 -->
+  <div class="step" id="s5">
+    <div class="step-hdr">
+      <div class="step-num sn-green">5</div>
+      <div class="step-info">
+        <div class="step-title">Crear la primera conexión a Oracle</div>
+        <div class="step-sub">Conectar SQL Developer al motor Oracle local</div>
+      </div>
+      <div class="step-time">5 min</div>
+    </div>
+    <div class="step-body">
+      <div class="subs">
+        <div class="sub"><div class="sub-l sl-g">1</div><div class="sub-t">Con SQL Developer abierto, en el panel izquierdo <strong>"Connections"</strong> haz clic en el ícono <strong>verde "+"</strong> para crear una nueva conexión.</div></div>
+        <div class="sub"><div class="sub-l sl-g">2</div><div class="sub-t">Completa el formulario con los datos de la siguiente tabla:</div></div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar"><div class="d-r"></div><div class="d-y"></div><div class="d-g"></div><div class="mock-url">SQL Developer — Nueva conexión de base de datos</div></div>
+        <div class="screen-body">
+          <p style="color:rgba(255,255,255,.85);font-weight:600;font-size:13px;margin-bottom:12px">Nueva conexión / New Database Connection</p>
+          <div class="mock-form">
+            <div class="mock-row">
+              <div class="mock-field"><div class="mock-label">Connection Name</div><div class="mock-input">Oracle Local - ADMIN</div></div>
+              <div class="mock-field"><div class="mock-label">Username</div><div class="mock-input">system</div></div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-field"><div class="mock-label">Password</div><div class="mock-input">••••••••••</div></div>
+              <div class="mock-field"><div class="mock-label">Connection Type</div><div class="mock-input">Basic</div></div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-field"><div class="mock-label">Hostname</div><div class="mock-input">localhost</div></div>
+              <div class="mock-field"><div class="mock-label">Port</div><div class="mock-input">1521</div></div>
+            </div>
+            <div class="mock-field"><div class="mock-label">Service Name ← seleccionar "Service name", NO SID</div><div class="mock-input highlight">FREEPDB1</div></div>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <div class="mock-btn-y">Test</div>
+              <div class="mock-btn-g">Connect</div>
+            </div>
+            <div class="success-banner">✓ Status: Success</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="conn-table">
+        <thead><tr><th>Campo</th><th>Valor exacto</th></tr></thead>
+        <tbody>
+          <tr><td>Connection Name</td><td>Oracle Local - ADMIN</td></tr>
+          <tr><td>Username</td><td>system</td></tr>
+          <tr><td>Password</td><td>la que definiste durante la instalación</td></tr>
+          <tr><td>Connection Type</td><td>Basic</td></tr>
+          <tr><td>Hostname</td><td>localhost</td></tr>
+          <tr><td>Port</td><td>1521</td></tr>
+          <tr><td>⚠ Service name (NO SID)</td><td>FREEPDB1</td></tr>
+        </tbody>
+      </table>
+
+      <div class="subs">
+        <div class="sub"><div class="sub-l sl-g">3</div><div class="sub-t">Haz clic en <strong>"Test"</strong>. Si aparece <strong>"Status: Success"</strong> → haz clic en <strong>"Save"</strong> y luego en <strong>"Connect"</strong>.</div></div>
+      </div>
+
+      <div class="alert al-y">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>Clave importante:</strong> en Oracle 23ai Free debes conectarte a <code>FREEPDB1</code> (la base de datos enchufable o PDB), NO al servicio raíz <code>FREE</code>. Si te conectas a <code>FREE</code> no podrás crear usuarios normales y Oracle te pedirá el prefijo <code>C##</code> obligatorio.</div>
+      </div>
+
+      <div class="err-box">
+        <div class="err-title">⛔ Error frecuente</div>
+        <div class="err-msg">ORA-65096: El nombre de rol o usuario común debe comenzar por el prefijo C##</div>
+        <div class="err-fix"><strong>Causa:</strong> estás conectado al servicio raíz <code>FREE</code> en lugar de a la PDB <code>FREEPDB1</code>. <strong>Solución:</strong> cierra la conexión y crea una nueva usando <code>FREEPDB1</code> como Service name.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 6 -->
+  <div class="step" id="s6">
+    <div class="step-hdr">
+      <div class="step-num sn-green">6</div>
+      <div class="step-info">
+        <div class="step-title">Crear el usuario COM32 para el módulo</div>
+        <div class="step-sub">Trabajar con un usuario propio mantiene el entorno organizado</div>
+      </div>
+      <div class="step-time">3 min</div>
+    </div>
+    <div class="step-body">
+      <p class="step-desc">En lugar de trabajar siempre con el usuario <code>system</code> (que es el administrador), creamos un usuario dedicado para todas las prácticas del módulo. Esto mantiene el esquema limpio y organizado.</p>
+
+      <div class="subs">
+        <div class="sub"><div class="sub-l sl-g">1</div><div class="sub-t">Con la conexión <strong>"Oracle Local - ADMIN"</strong> activa, abre el editor SQL (haz clic en la conexión en el panel izquierdo).</div></div>
+        <div class="sub"><div class="sub-l sl-g">2</div><div class="sub-t">Copia y ejecuta el siguiente código con <strong>F5</strong> o el botón <strong>Run Script</strong>:</div></div>
+      </div>
+
+      <div class="code-wrap bg">
+        <div class="code-top"><span class="code-lang">SQL · Crear usuario COM32 — ejecutar una sola vez</span><button class="copy-btn" onclick="copyCode(this,'usr')">Copiar</button></div>
+        <div class="code-body" id="usr"><span class="cmt">-- Crear usuario dedicado para el módulo COM32</span>
+<span class="kw">CREATE USER</span> com32 <span class="kw">IDENTIFIED BY</span> <span class="str">com32pass</span>;
+
+<span class="cmt">-- Otorgar permisos necesarios para las prácticas</span>
+<span class="kw">GRANT</span> CONNECT, RESOURCE <span class="kw">TO</span> com32;
+<span class="kw">GRANT</span> UNLIMITED TABLESPACE <span class="kw">TO</span> com32;
+
+<span class="cmt">-- Verificar que se creó correctamente</span>
+<span class="kw">SELECT</span> username, account_status
+<span class="kw">FROM</span>   dba_users
+<span class="kw">WHERE</span>  username = <span class="str">'COM32'</span>;</div>
+      </div>
+
+      <div class="output">
+        <div class="output-top"><div class="output-label">▶ SALIDA ESPERADA</div></div>
+        <div class="output-body">User COM32 created.
+Grant succeeded.
+Grant succeeded.
+
+USERNAME   ACCOUNT_STATUS
+---------- ----------------
+COM32      OPEN
+
+<span class="output-dim">4 rows selected.</span></div>
+      </div>
+
+      <div class="subs" style="margin-top:.85rem">
+        <div class="sub"><div class="sub-l sl-g">3</div><div class="sub-t">Ahora crea una segunda conexión en SQL Developer haciendo clic en el <strong>"+"</strong> nuevamente, con estos datos:</div></div>
+      </div>
+
+      <table class="conn-table">
+        <thead><tr><th>Campo</th><th>Valor exacto</th></tr></thead>
+        <tbody>
+          <tr><td>Connection Name</td><td>COM32 — TransCaribe</td></tr>
+          <tr><td>Username</td><td>com32</td></tr>
+          <tr><td>Password</td><td>com32pass</td></tr>
+          <tr><td>Hostname</td><td>localhost</td></tr>
+          <tr><td>Port</td><td>1521</td></tr>
+          <tr><td>Service name</td><td>FREEPDB1</td></tr>
+        </tbody>
+      </table>
+
+      <div class="alert al-g">
+        <div class="alert-icon">✅</div>
+        <div>Haz clic en <strong>Test</strong> → debe decir <strong>"Status: Success"</strong> → haz clic en <strong>Save</strong> y <strong>Connect</strong>. A partir de ahora, <strong>todos los ejercicios del módulo COM32 se ejecutan desde esta conexión</strong>, no desde la de <code>system</code>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 7 -->
+  <div class="step" id="s7">
+    <div class="step-hdr">
+      <div class="step-num sn-green">7</div>
+      <div class="step-info">
+        <div class="step-title">Verificar el entorno con el primer bloque PL/SQL</div>
+        <div class="step-sub">Confirmar que Oracle + SQL Developer + COM32 funcionan juntos</div>
+      </div>
+      <div class="step-time">3 min</div>
+    </div>
+    <div class="step-body">
+      <div class="subs">
+        <div class="sub"><div class="sub-l sl-g">1</div><div class="sub-t">Conéctate a <strong>"COM32 — TransCaribe"</strong> desde el panel de conexiones.</div></div>
+        <div class="sub"><div class="sub-l sl-g">2</div><div class="sub-t">En el editor SQL ejecuta primero: <code>SET SERVEROUTPUT ON</code> con el botón <strong>Run Statement</strong> (Ctrl+Enter).</div></div>
+        <div class="sub"><div class="sub-l sl-g">3</div><div class="sub-t">Luego copia y ejecuta el siguiente bloque con <strong>F5</strong> (Run Script):</div></div>
+      </div>
+
+      <div class="code-wrap by">
+        <div class="code-top"><span class="code-lang">PL/SQL · Bloque de verificación — COM32</span><button class="copy-btn" onclick="copyCode(this,'verify')">Copiar</button></div>
+        <div class="code-body" id="verify"><span class="kw">SET</span> SERVEROUTPUT <span class="kw">ON</span>;
+
+<span class="kw">BEGIN</span>
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╔══════════════════════════════════════╗'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'║   ENTORNO COM32 FUNCIONANDO          ║'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╠══════════════════════════════════════╣'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Motor   : Oracle Database 23ai Free'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Usuario : COM32'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Modulo  : COM32 - Programacion BD'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Fecha   : '</span> ||
+    <span class="fn">TO_CHAR</span>(<span class="kw">SYSDATE</span>, <span class="str">'DD/MM/YYYY HH24:MI:SS'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╚══════════════════════════════════════╝'</span>);
+<span class="kw">END</span>;
+/</div>
+      </div>
+
+      <div class="output">
+        <div class="output-top"><div class="output-label">▶ SALIDA ESPERADA EN EL PANEL "Script Output"</div></div>
+        <div class="output-body">╔══════════════════════════════════════╗
+║   ENTORNO COM32 FUNCIONANDO          ║
+╠══════════════════════════════════════╣
+Motor   : Oracle Database 23ai Free
+Usuario : COM32
+Modulo  : COM32 - Programacion BD
+Fecha   : 16/06/2026 14:35:22
+╚══════════════════════════════════════╝
+
+<span class="output-dim">PL/SQL procedure successfully completed.</span></div>
+      </div>
+
+      <div class="alert al-b">
+        <div class="alert-icon">💡</div>
+        <div>En SQL Developer la salida de <code>DBMS_OUTPUT</code> aparece en la pestaña <strong>"Script Output"</strong> (cuando usas F5) o en la pestaña <strong>"DBMS Output"</strong>. Si el panel está vacío, actívalo desde el menú <strong>View → DBMS Output</strong> y haz clic en el ícono <strong>"+"</strong> verde para activarlo en tu conexión actual.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 8 — DIFERENCIAS -->
+  <div class="phase-hdr" style="margin-top:2.5rem">
+    <div class="phase-icon ph-orange">📋</div>
+    <div>
+      <div class="phase-label">Referencia rápida</div>
+      <div class="phase-title">Diferencias entre SQL Developer y Oracle Live SQL</div>
+    </div>
+  </div>
+
+  <div class="step" id="s8">
+    <div class="step-hdr">
+      <div class="step-num sn-orange">8</div>
+      <div class="step-info">
+        <div class="step-title">¿Qué cambia respecto a Oracle Live SQL?</div>
+        <div class="step-sub">Ajustes de sintaxis que debes recordar</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <table class="cmp-table">
+        <thead><tr><th>Aspecto</th><th>Oracle Live SQL</th><th>SQL Developer local</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>SERVEROUTPUT</strong></td>
+            <td>Ejecutar <code>SET SERVEROUTPUT ON;</code> al inicio de cada sesión</td>
+            <td>Igual — ejecutar <code>SET SERVEROUTPUT ON</code> o activarlo desde View → DBMS Output</td>
+          </tr>
+          <tr>
+            <td><strong>Barra / al final</strong></td>
+            <td>Necesaria para bloques PL/SQL anónimos</td>
+            <td class="ok">Necesaria al usar F5 (Run Script). Con Ctrl+Enter (Run Statement) no es necesaria</td>
+          </tr>
+          <tr>
+            <td><strong>Persistencia</strong></td>
+            <td class="warn">Las tablas se pierden al cerrar sesión</td>
+            <td class="ok">Datos y objetos se conservan permanentemente</td>
+          </tr>
+          <tr>
+            <td><strong>Ejecutar bloques</strong></td>
+            <td>Botón Run</td>
+            <td><strong>F5</strong> = Run Script (todo el editor) · <strong>Ctrl+Enter</strong> = ejecutar solo la sentencia donde está el cursor</td>
+          </tr>
+          <tr>
+            <td><strong>Ver tablas creadas</strong></td>
+            <td>Sin explorador visual</td>
+            <td class="ok">Panel izquierdo → tu conexión → Tables (muestra todas las tablas con sus columnas y datos)</td>
+          </tr>
+          <tr>
+            <td><strong>Autocompletado</strong></td>
+            <td>Básico</td>
+            <td class="ok">Completo — sugiere nombres de tablas, columnas y funciones Oracle al escribir</td>
+          </tr>
+          <tr>
+            <td><strong>Múltiples sentencias</strong></td>
+            <td>Se ejecutan juntas</td>
+            <td>Separa las sentencias con <code>;</code> y usa F5 para ejecutar todas o Ctrl+Enter para ejecutar una a la vez</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="done">
+    <h2>🎉 <span>¡Entorno local listo!</span> Ya tienes Oracle en tu equipo</h2>
+    <p>Tienes Oracle Database 23ai Free + SQL Developer instalados, configurados y verificados. Tu base de datos es local, persistente y no requiere internet para trabajar en las prácticas del módulo COM32.</p>
+    <div class="done-chips">
+      <div class="dc hl">✓ Oracle 23ai instalado</div>
+      <div class="dc hl">✓ SQL Developer configurado</div>
+      <div class="dc hl">✓ Usuario COM32 creado</div>
+      <div class="dc hl">✓ PL/SQL verificado</div>
+      <div class="dc">→ Listo para RA1: Variables y tipos</div>
+      <div class="dc">→ Listo para RA2: Cursores y procedimientos</div>
+      <div class="dc">→ Listo para RA3: Funciones y seguridad</div>
+      <div class="dc">→ Listo para RA4: Paquetes y triggers</div>
+    </div>
+  </div>
+
+</main>
+
+<div class="counter" id="counter">Paso <span id="cur">1</span> / 8</div>
+
+<script>
+// Barra de progreso
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  document.getElementById('pbar').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  document.getElementById('counter').style.display = h.scrollTop > 150 ? 'block' : 'none';
+});
+
+// Contador de pasos
+const steps = document.querySelectorAll('.step');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && e.target.id) {
+      document.getElementById('cur').textContent = e.target.id.replace('s','');
+    }
+  });
+}, { threshold: 0.4 });
+steps.forEach(s => io.observe(s));
+
+// Copiar código
+function copyCode(btn, id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText || el.textContent).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copiado';
+    setTimeout(() => btn.textContent = orig, 1800);
+  });
+}
+</script>
+</body>
+</html>
